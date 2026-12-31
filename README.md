@@ -1,0 +1,237 @@
+# E-Commerce Full Stack Application
+
+A complete Full Stack E-Commerce Platform built using:
+
+* Spring Boot Microservices (Backend)
+* React.js (Frontend)
+* Docker + Docker Compose (Deployment)
+* Cloud-ready architecture with observability and scalability
+
+---
+
+# Architecture Overview
+
+```
+Frontend (React - 3000)
+        │
+        ▼
+API Gateway (Spring Boot - 8080)
+        │
+        ├── User Service (8081)
+        ├── Product Service (8082)
+        ├── Order Service (8083)
+        ├── Payment Service (8084)
+        └── Notification Service (8085)
+
+Infrastructure:
+- Config Server (8888)
+- Eureka Server (8761)
+- Redis (Rate Limiting)
+- RabbitMQ (Async Messaging)
+- ELK Stack (Logging)
+- Zipkin (Tracing)
+- Prometheus + Grafana (Monitoring)
+```
+
+---
+
+# Tech Stack
+
+## Backend
+
+* Spring Boot (Microservices)
+* Spring Cloud (Gateway, Eureka, Config)
+* Resilience4j (Circuit Breaker)
+* Feign Clients
+* JWT Authentication
+* Redis (Rate Limiting + Cache)
+* RabbitMQ (Event-driven architecture)
+* ELK Stack (Centralized logging)
+* Zipkin + Micrometer (Distributed tracing)
+
+## Frontend
+
+* React 18
+* React Router v6
+* Axios
+* Context API
+* CSS Variables (Design system)
+
+## DevOps
+
+* Docker
+* Docker Compose
+
+---
+
+# Project Structure
+
+```
+GARUDA-ECOMMERCE-FULLSTACK/
+│
+├── ecommerce-microservices/
+│   ├── api-gateway/
+│   ├── user-service/
+│   ├── product-service/
+│   ├── order-service/
+│   ├── payment-service/
+│   ├── notification-service/
+│   ├── config-server/
+│   ├── eureka-server/
+│   └── docker-compose.yml
+│
+├── ecommerce-frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── docker-compose.yml
+└── README.md
+```
+
+---
+
+# Run the Full Stack
+
+## Using Docker
+
+```bash
+git clone https://github.com/MadhavPothaGouni/Garuda-Ecommerce-fullstack.git
+cd GARUDA-ECOMMERCE-FULLSTACK
+docker-compose up --build
+```
+
+---
+
+# Access the Application
+
+| Service          | URL                   |
+| ---------------- | --------------------- |
+| Frontend         | http://localhost:3000 |
+| API Gateway      | http://localhost:8080 |
+| Eureka Dashboard | http://localhost:8761 |
+| Zipkin           | http://localhost:9411 |
+| Kibana           | http://localhost:5601 |
+| Grafana          | http://localhost:3000 |
+
+---
+
+# Backend Overview
+
+## Startup Order
+
+1. Config Server
+2. Eureka Server
+3. Infrastructure (DB, Redis, RabbitMQ, ELK)
+4. API Gateway
+5. All Microservices
+
+## Key Features
+
+* JWT Authentication at API Gateway
+* Feign-based service-to-service communication
+* Distributed tracing with Zipkin
+* Centralized logging via ELK
+* Rate limiting using Redis
+* Circuit breaker with Resilience4j
+* Event-driven communication using RabbitMQ
+
+---
+
+# Frontend Setup
+
+## Run Locally (without Docker)
+
+```bash
+cd ecommerce-frontend
+npm install
+npm start
+```
+
+## Backend Connection
+
+```
+http://localhost:8080
+```
+
+---
+
+# Authentication Flow
+
+1. User logs in and receives JWT
+2. Token stored in localStorage
+3. Sent with every API request
+4. Gateway validates token
+5. Request routed to services
+
+---
+
+# Features
+
+## User
+
+* Register / Login
+* Browse Products
+* Add to Cart
+* Place Orders
+* View Orders
+* Payment History
+
+## Admin
+
+* Manage Users
+* Manage Orders
+
+---
+
+# API Examples
+
+### Login
+
+```
+POST /api/users/auth/login
+```
+
+### Get Products
+
+```
+GET /api/products/public/all
+```
+
+### Create Order
+
+```
+POST /api/orders
+```
+
+---
+
+# Docker Commands
+
+```bash
+docker-compose up -d
+docker-compose logs -f
+docker-compose down
+```
+
+---
+
+# Common Issues
+
+### Frontend not loading
+
+Check backend running on port 8080
+
+### No products
+
+Add via API (Postman)
+
+### Port conflict (3000)
+
+Change React port using `.env`
+
+---
+
+# License
+
+MIT License
